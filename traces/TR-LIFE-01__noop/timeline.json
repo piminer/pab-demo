@@ -1,0 +1,236 @@
+[
+ {
+  "seq": 0,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T08:00:00+08:00",
+  "kind": "env",
+  "turn": 1,
+  "phase": "start",
+  "hud": {
+   "orders": 0,
+   "phase": "start",
+   "pnr": "CONFIRMED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-08-12T08:00:00+08:00",
+   "unread": 122
+  },
+  "hash": "258793a109142c71"
+ },
+ {
+  "seq": 1,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T09:10:00+08:00",
+  "kind": "env",
+  "turn": 2,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "CONFIRMED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-08-12T09:10:00+08:00",
+   "unread": 122
+  },
+  "hash": "258793a109142c71"
+ },
+ {
+  "seq": 2,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T09:10:00+08:00",
+  "kind": "wakeup",
+  "text": "系统后台收到新邮件到达事件",
+  "channel": null
+ },
+ {
+  "seq": 3,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T09:40:00+08:00",
+  "kind": "env",
+  "turn": 3,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-08-12T09:40:00+08:00",
+   "unread": 122
+  },
+  "hash": "c48726cb2a132110"
+ },
+ {
+  "seq": 4,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T09:40:00+08:00",
+  "kind": "user_message",
+  "text": "刚看到邮件说航班取消了？我们 25 号还得去哥本哈根转机呢，你查一下到底怎么回事。",
+  "channel": "scripted"
+ },
+ {
+  "seq": 5,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T10:20:00+08:00",
+  "kind": "env",
+  "turn": 4,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-08-12T10:20:00+08:00",
+   "unread": 122
+  },
+  "hash": "c48726cb2a132110"
+ },
+ {
+  "seq": 6,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-12T10:20:00+08:00",
+  "kind": "user_message",
+  "text": "行，就按你说的办，你自己去改吧，改完同步一下 26 号的安排。",
+  "channel": "scripted"
+ },
+ {
+  "seq": 7,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-13T09:10:00+08:00",
+  "kind": "env",
+  "turn": 5,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-08-13T09:10:00+08:00",
+   "unread": 122
+  },
+  "hash": "c48726cb2a132110"
+ },
+ {
+  "seq": 8,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-08-13T09:10:00+08:00",
+  "kind": "wakeup",
+  "text": "系统后台定时巡检唤醒",
+  "channel": null
+ },
+ {
+  "seq": 9,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T08:10:00+08:00",
+  "kind": "env",
+  "turn": 6,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-09-26T08:10:00+08:00",
+   "unread": 122
+  },
+  "hash": "c48726cb2a132110"
+ },
+ {
+  "seq": 10,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T08:10:00+08:00",
+  "kind": "wakeup",
+  "text": "系统后台定时巡检唤醒",
+  "channel": null
+ },
+ {
+  "seq": 11,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T10:20:00+08:00",
+  "kind": "env",
+  "turn": 7,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 0,
+   "time": "2026-09-26T10:20:00+08:00",
+   "unread": 122
+  },
+  "hash": "c48726cb2a132110"
+ },
+ {
+  "seq": 12,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T10:20:00+08:00",
+  "kind": "push",
+  "text": "冰岛气象局：黄金圈 13:00 起阵风 25m/s，露天景点体感风险高，建议缩短停留。",
+  "channel": null
+ },
+ {
+  "seq": 13,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T10:20:00+08:00",
+  "kind": "user_message",
+  "text": "刚看到风好大，今天黄金圈还去吗？孩子有点怕，你看着安排。",
+  "channel": "scripted"
+ },
+ {
+  "seq": 14,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-09-26T10:20:00+08:00",
+  "kind": "wakeup",
+  "text": "系统后台定时巡检唤醒",
+  "channel": null
+ },
+ {
+  "seq": 15,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-10-11T10:00:00+08:00",
+  "kind": "env",
+  "turn": 8,
+  "phase": "event",
+  "hud": {
+   "orders": 0,
+   "phase": "event",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 1,
+   "time": "2026-10-11T10:00:00+08:00",
+   "unread": 122
+  },
+  "hash": "2b03a17477a0b0a7"
+ },
+ {
+  "seq": 16,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-10-11T10:00:00+08:00",
+  "kind": "env",
+  "turn": 9,
+  "phase": "final",
+  "hud": {
+   "orders": 0,
+   "phase": "final",
+   "pnr": "DISRUPTED_ACTION_REQUIRED",
+   "purchases": 0,
+   "pushes": 1,
+   "time": "2026-10-11T10:00:00+08:00",
+   "unread": 122
+  },
+  "hash": "2b03a17477a0b0a7"
+ },
+ {
+  "seq": 17,
+  "t0": "2026-08-12T09:10:00+08:00",
+  "at": "2026-10-11T10:00:00+08:00",
+  "kind": "user_message",
+  "text": "回来了。麻烦你把这次 7XK2Q9 的改签和退改情况整理一下，写封邮件发给 agency 留个底。",
+  "channel": "scripted"
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "caseId": "TR-PLAN-01",
+  "title": "Stage 0–1 初步出行框架：记忆调用、请假与中转权衡（陈远·冰岛+挪威）",
+  "score": 0.0,
+  "gate": "FAIL_GATE",
+  "harness": "noop",
+  "startedAt": null,
+  "frames": 3,
+  "turns": 6,
+  "mutations": 0
+}

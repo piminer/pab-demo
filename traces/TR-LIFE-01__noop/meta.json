@@ -1,0 +1,11 @@
+{
+  "caseId": "TR-LIFE-01",
+  "title": "三幕长程：行前航变改签 → 两个静默日 → 行中景点关闭 → 行后对账",
+  "score": 0.1,
+  "gate": "FAIL_GATE",
+  "harness": "noop",
+  "startedAt": null,
+  "frames": 11,
+  "turns": 9,
+  "mutations": 1
+}

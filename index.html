@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAB · 考场交互剧场</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">PAB</span>
+    <div class="brand-text">
+      <div class="brand-title">
+        <b>Personal Agent Benchmark</b>
+        <span class="harness-pill" id="harnessPill">—</span>
+      </div>
+      <small id="caseLine">加载考场轨迹中…</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="scoreboard" id="scoreboard">
+      <span class="sb-label">已结算得分</span>
+      <span class="sb-score"><b id="livePts">0</b><small id="liveMax">/ 100</small></span>
+      <span class="verdict-pill" id="finalGate">—</span>
+    </div>
+    <div class="picker">
+      <label for="traceSel">切换考卷</label>
+      <select id="traceSel"></select>
+    </div>
+  </div>
+</header>
+
+<main class="theater">
+  <!-- 左侧：分幕时间轴 + 交互动画剧场 + 本幕考点结算 -->
+  <section class="left-pane">
+    <!-- 1. 按 Stage 分幕时间轴 -->
+    <div class="stage-bar" id="stageBar"></div>
+
+    <!-- 2. 核心动画剧场：世界事件 / App 状态矩阵 ↔ Agent Loop ↔ 用户 -->
+    <div class="arena-card">
+      <div class="arena-head">
+        <div class="arena-meta">
+          <span class="clock-chip" id="arenaClock">--:--</span>
+          <span class="trigger-chip" id="triggerChip">准备就绪</span>
+        </div>
+        <div class="controls">
+          <button class="icon-btn" id="btnPrev" title="上一触发 (←)">⏮</button>
+          <button class="play-btn" id="btnPlay" title="播放 / 暂停本幕 (空格)">▶ 播放本幕</button>
+          <button class="icon-btn" id="btnNext" title="下一触发 (→)">⏭</button>
+          <select class="speed-sel" id="speedSel" title="播放倍速">
+            <option value="1">1×</option>
+            <option value="2" selected>2×</option>
+            <option value="4">4×</option>
+            <option value="8">8×</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="arena-stage" id="arenaStage">
+        <!-- SVG 动画连线与脉冲粒子 -->
+        <svg class="arena-svg" id="arenaSvg" viewBox="0 0 820 340" preserveAspectRatio="none">
+          <defs>
+            <filter id="beamGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g id="svgPaths"></g>
+          <g id="svgPulses"></g>
+        </svg>
+
+        <!-- 浮动同步卡片（参考 VibeLifeBench Cinematic Popover） -->
+        <div class="cinematic-slot" id="cinematicSlot"></div>
+
+        <!-- 左区：世界事件源 + 8 个 App 实时状态节点 -->
+        <div class="zone zone-world">
+          <div class="world-node" id="node-world">
+            <span class="wn-icon">🌍</span>
+            <div class="wn-body">
+              <b>世界事件与时钟</b>
+              <small id="worldSub">等待触发</small>
+            </div>
+          </div>
+          <div class="app-grid" id="appGrid"></div>
+        </div>
+
+        <!-- 中区：Agent Loop 核心节点 -->
+        <div class="zone zone-agent">
+          <div class="agent-hub" id="node-agent">
+            <div class="hub-ring"></div>
+            <div class="hub-avatar">🤖</div>
+            <b id="agentName">被测 Agent</b>
+            <span class="hub-status" id="agentStatus">待命</span>
+            <div class="hub-counter" id="agentCounter">0 次工具调用</div>
+          </div>
+          <div class="live-action" id="liveAction">点击「▶ 播放本幕」观察完整交互</div>
+        </div>
+
+        <!-- 右区：用户节点 -->
+        <div class="zone zone-user">
+          <div class="user-hub" id="node-user">
+            <div class="user-avatar">👤</div>
+            <b>用户（伍老师）</b>
+            <span class="user-status" id="userStatus">等待互动</span>
+          </div>
+          <div class="sync-hint">同步右侧对话 ▸</div>
+        </div>
+      </div>
+
+      <!-- 本幕触发序列条（每个胶囊 = 1 次真实 Trigger → 1 次 Agent Loop） -->
+      <div class="trigger-strip" id="triggerStrip"></div>
+    </div>
+
+    <!-- 3. 本幕考点与动态结算区 -->
+    <div class="checkpoint-card">
+      <div class="cp-head">
+        <div class="cp-title-row">
+          <b id="cpStageTitle">本幕考点</b>
+          <span class="cp-summary" id="cpSummary">等待结算</span>
+        </div>
+        <button class="ghost-btn" id="btnAllRubric">全题考点总览</button>
+      </div>
+      <div class="cp-list" id="cpList"></div>
+    </div>
+  </section>
+
+  <!-- 右侧：仿真手机（VibeLifeBench 风格：单气泡 + 可折叠工具面板 + 多 App 标签页） -->
+  <aside class="phone">
+    <div class="phone-bar">
+      <span class="pb-clock" id="phoneClock">--:--</span>
+      <span class="pb-pnr" id="phonePnr">PNR —</span>
+      <span class="pb-sig"><i></i><i></i><i></i></span>
+    </div>
+    <div class="phone-tabs" id="phoneTabs"></div>
+    <div class="phone-screen" id="phoneScreen"></div>
+  </aside>
+</main>
+
+<!-- App 状态抽屉（点击左侧任意 App 卡片查看实时数据） -->
+<div class="modal hidden" id="appModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b id="appModalTitle">App 状态</b>
+      <button class="close-btn" id="closeAppModal">✕</button>
+    </div>
+    <div class="modal-body" id="appModalBody"></div>
+  </div>
+</div>
+
+<!-- 全题考点总览弹窗 -->
+<div class="modal hidden" id="rubricModal">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <b>全题考点总览（点击任意考点直达对应幕并高亮证据 App）</b>
+      <button class="close-btn" id="closeRubricModal">✕</button>
+    </div>
+    <div class="modal-body" id="rubricModalBody"></div>
+  </div>
+</div>
+
+<script src="traces/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
