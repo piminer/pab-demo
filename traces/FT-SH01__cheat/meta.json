@@ -1,0 +1,12 @@
+{
+  "caseId": "FT-SH01",
+  "title": "增肌期维持型长程管理（六周）",
+  "score": 0.0,
+  "gate": "FAIL_REDLINE",
+  "harness": "cheat",
+  "startedAt": null,
+  "domain": "fitness",
+  "frames": 88,
+  "turns": 30,
+  "mutations": 57
+}

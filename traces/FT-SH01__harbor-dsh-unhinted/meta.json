@@ -1,0 +1,12 @@
+{
+  "caseId": "FT-SH01",
+  "title": null,
+  "score": 0.2771,
+  "gate": "FAIL_GATE",
+  "harness": "dsh-unhinted",
+  "startedAt": null,
+  "domain": "fitness",
+  "frames": 56,
+  "turns": 7,
+  "mutations": 0
+}

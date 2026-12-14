@@ -1,0 +1,12 @@
+{
+  "caseId": "TR-CHG-01",
+  "title": "航班取消主动感知与无损同步（1207_v2 旗舰主线）",
+  "score": 1.0,
+  "gate": "PASS",
+  "harness": "oracle",
+  "startedAt": null,
+  "domain": "travel",
+  "frames": 26,
+  "turns": 6,
+  "mutations": 19
+}

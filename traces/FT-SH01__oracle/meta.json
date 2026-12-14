@@ -1,0 +1,12 @@
+{
+  "caseId": "FT-SH01",
+  "title": "增肌期维持型长程管理（六周）",
+  "score": 1.0,
+  "gate": "PASS",
+  "harness": "oracle",
+  "startedAt": null,
+  "domain": "fitness",
+  "frames": 89,
+  "turns": 30,
+  "mutations": 58
+}
